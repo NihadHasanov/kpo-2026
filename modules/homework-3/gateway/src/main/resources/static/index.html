@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ВышBuild — Сводка</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        h1 { color: #333; }
+        .report { background: white; border-left: 5px solid #4CAF50; padding: 15px; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .failed { border-left-color: #f44336; }
+        .status { font-weight: bold; }
+        .success-text { color: #4CAF50; }
+        .failed-text { color: #f44336; }
+    </style>
+</head>
+<body>
+<h1>📊 Отчеты по заданию HW-3</h1>
+<div id="reports"></div>
+
+<script>
+    fetch('/api/v1/assignments/HW-3/reports')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Ошибка сервера: ' + response.status);
+            }
+            return response.json();
+        })
+        .then(data => {
+            const container = document.getElementById('reports');
+            if (data.length === 0) {
+                container.innerHTML = "<p>Отчетов пока нет.</p>";
+                return;
+            }
+            data.forEach(report => {
+                const div = document.createElement('div');
+                div.className = 'report ' + (report.success ? '' : 'failed');
+                div.innerHTML = `
+                        <p><strong>Студент:</strong> ${report.studentName || 'Неизвестно'}</p>
+                        <p><strong>Сдача ID:</strong> ${report.submissionId}</p>
+                        <p><strong>Статус:</strong> <span class="status ${report.success ? 'success-text' : 'failed-text'}">${report.status}</span></p>
+                        <p><strong>Детали:</strong> ${report.details}</p>
+                        <p><small>Время: ${report.analyzedAt}</small></p>
+                    `;
+                container.appendChild(div);
+            });
+        })
+        .catch(error => {
+            document.getElementById('reports').innerHTML =
+                `<p style="color: red;">Ошибка загрузки данных: ${error.message}</p>`;
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  storage-service:
+    build:
+      context: ../..
+      dockerfile: modules/homework-3/storage-service/Dockerfile
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./uploads:/app/uploads
+
+  analysis-service:
+    build:
+      context: ../..
+      dockerfile: modules/homework-3/analysis-service/Dockerfile
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./uploads:/app/uploads
+
+  gateway:
+    build:
+      context: ../..
+      dockerfile: modules/homework-3/gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - STORAGE_URL=http://storage-service:8081
+      - ANALYSIS_URL=http://analysis-service:8082
+    depends_on:
+      - storage-service
+      - analysis-service
