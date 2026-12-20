@@ -1,0 +1,22 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: payments-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/payments}
+    username: ${SPRING_DATASOURCE_USERNAME:payments}
+    password: ${SPRING_DATASOURCE_PASSWORD:payments}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  outbox-poll-ms: ${OUTBOX_POLL_MS:250}
+  publisher-enabled: ${PUBLISHER_ENABLED:true}
+  consumer-enabled: ${CONSUMER_ENABLED:true}

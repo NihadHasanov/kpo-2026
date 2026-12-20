@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-accounts.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-payment-operations.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-inbox.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/004-create-outbox.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/005-index-outbox.sql
+      relativeToChangelogFile: true
